@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web GIS Application — Assignment 4</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <h1>🌍 WebGIS App <span>Assignment 4 — GIS Customization &amp; Development</span></h1>
+  <div id="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input id="searchInput" type="text" placeholder="Search location or feature name…" />
+    <button id="searchBtn" onclick="searchFeature()">Search</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- MAP comes FIRST (left) -->
+  <div id="map"></div>
+
+  <!-- SIDEBAR on the RIGHT -->
+  <div id="sidebar">
+
+    <!-- BASEMAPS -->
+    <div class="sidebar-section">
+      <h3>🗺 Basemap</h3>
+      <div class="basemap-item active" onclick="switchBasemap('osm', this)">
+        <input type="radio" name="basemap" checked />
+        <img class="basemap-thumb" src="https://tile.openstreetmap.org/4/8/5.png" alt="OSM" />
+        <span class="basemap-name">OpenStreetMap</span>
+      </div>
+      <div class="basemap-item" onclick="switchBasemap('topo', this)">
+        <input type="radio" name="basemap" />
+        <img class="basemap-thumb" src="https://tile.opentopomap.org/4/8/5.png" alt="Topo" />
+        <span class="basemap-name">Terrain / Topo</span>
+      </div>
+      <div class="basemap-item" onclick="switchBasemap('sat', this)">
+        <input type="radio" name="basemap" />
+        <img class="basemap-thumb" src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/4/5/8" alt="Satellite" />
+        <span class="basemap-name">Satellite Imagery</span>
+      </div>
+    </div>
+
+    <!-- OPERATIONAL LAYERS -->
+    <div class="sidebar-section">
+      <h3>📍 Operational Layers</h3>
+      <label class="layer-item">
+        <input type="checkbox" checked onchange="toggleLayer('points', this)" />
+        <div class="toggle"></div>
+        <span class="layer-label">
+          <span class="layer-dot" style="background:#2ecc71"></span>
+          Major Cities (Points)
+        </span>
+      </label>
+      <label class="layer-item">
+        <input type="checkbox" checked onchange="toggleLayer('lines', this)" />
+        <div class="toggle"></div>
+        <span class="layer-label">
+          <span class="layer-dot" style="background:#f39c12; border-radius:2px"></span>
+          Trade Routes (Lines)
+        </span>
+      </label>
+      <label class="layer-item">
+        <input type="checkbox" checked onchange="toggleLayer('polygons', this)" />
+        <div class="toggle"></div>
+        <span class="layer-label">
+          <span class="layer-dot" style="background:#e74c3c; border-radius:2px"></span>
+          Regions (Polygons)
+        </span>
+      </label>
+    </div>
+
+    <!-- STATS -->
+    <div class="sidebar-section">
+      <h3>📊 Layer Statistics</h3>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="num" style="color:#2ecc71" id="stat-points">—</div>
+          <div class="lbl">Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" style="color:#f39c12" id="stat-lines">—</div>
+          <div class="lbl">Lines</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" style="color:#e74c3c" id="stat-polygons">—</div>
+          <div class="lbl">Polygons</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATABASE VIEW -->
+    <div class="sidebar-section">
+      <h3>🗄 Database (PostgreSQL)</h3>
+      <div id="db-status" class="loading">⏳ Connecting to DB...</div>
+      <table id="dbTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Type</th><th>Pop (M)</th></tr>
+        </thead>
+        <tbody id="dbBody">
+          <tr><td colspan="4" style="color:var(--text-muted); text-align:center">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INFO -->
+    <div class="sidebar-section">
+      <h3>ℹ About</h3>
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.8;">
+        Map Library: <strong style="color:var(--text)">Leaflet.js</strong><br/>
+        Backend: <strong style="color:var(--text)">Node.js + Express</strong><br/>
+        Database: <strong style="color:var(--text)">PostgreSQL</strong><br/>
+        Subject: GIS Customization &amp; Development<br/>
+        Semester: 6th &nbsp;|&nbsp; Assignment No. 4
+      </p>
+    </div>
+
+  </div><!-- /sidebar -->
+
+</div><!-- /main -->
+
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
